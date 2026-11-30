@@ -1,14 +1,14 @@
 {
-  "build": 43,
+  "build": 40,
   "version": "2.0",
   "notes": "",
-  "apk": "https://github.com/sanara20/Duty-Desk/releases/latest/download/DutyDesk.apk",
+  "apk": "",
   "notice": {
-    "id": "apk-1",
-    "for": ["android-web"],
-    "title": "📱 Duty Desk දැන් Android APK ඇප් එකක් ලෙසත් ඇත",
-    "text": "පහත බොත්තමෙන් APK එක download කරගෙන install කරන්න. ඊට කලින් මෙම ඇප් එකේ SETTINGS → ඇප් → BACKUP එකක් ගන්න, අලුත් ඇප් එකේ SETTINGS → ඇප් → RESTORE කර දත්ත ගන්න. Install කළ පසු Google Play Protect පරීක්ෂා පණිවිඩයක් ආවොත් \"Scan app\" තෝරා ඉදිරියට යන්න.",
-    "url": "https://github.com/sanara20/Duty-Desk/releases/latest/download/DutyDesk.apk",
-    "label": "⬇ APK එක download කරන්න"
+    "id": "share-1",
+    "for": ["all"],
+    "title": "ඇප් එක අලුත් කර ඇත",
+    "text": "දැන් වවුචර් download නොකර share කරන්න පුළුවන්.",
+    "url": "",
+    "label": ""
   }
 }
