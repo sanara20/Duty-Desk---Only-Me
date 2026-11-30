@@ -4,12 +4,11 @@
   "notes": "",
   "apk": "",
   "notice": {
-    "id": "share-3",
+    "id": "share-2",
     "for": ["all"],
     "title": "ඇප් එක අලුත් කර ඇත",
-    "items": [
-      { "text": "නිවාඩු Tab එකක් එකතු කලා.", "help": "නිවාඩු සටහන් කිරීම" },
-      { "text": "වවුචර් download නොකර share කරන්න පුළුවන්.", "help": "ඉල්ලීම් සහ වවුචර්", "find": "Share" }
-    ]
+    "text": "1. නිවාඩු Tab එකක් එකතු කලා.\n2. වවුචර් download නොකර share කරන්න පුළුවන්.",
+    "url": "",
+    "label": ""
   }
 }
