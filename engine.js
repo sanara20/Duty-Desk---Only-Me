@@ -136,6 +136,7 @@
     if (sp && res.valid && res.kind === 'worked') {
       if (sp === 'skip') { Object.assign(res, { ot: 0, morning: 0, evening: 0, night: 0, post: 0, allowance: false, allowNext: false, special: 'skip' }); }
       else if (sp === 'noot') { Object.assign(res, { ot: 0, morning: 0, evening: 0, night: 0, post: 0, special: 'noot' }); }
+      else if (sp === 'noallow') { Object.assign(res, { allowance: false, allowNext: false, special: 'noallow' }); }
       else if (sp === 'comp' && type !== 'weekday') { res.allowance = false; res.allowNext = false; res.special = 'comp'; }
       else if (sp === 'allot' && type !== 'weekday') { res.special = 'allot'; }
       else if (sp === 'am') { const m = res.morning >= S.minDay ? res.morning : 0; Object.assign(res, { ot: m, morning: m, evening: 0, night: 0, post: 0, special: 'am' }); }
@@ -314,7 +315,15 @@
      (before: in by 12:30 and out at/after duty end; after: in by duty start + grace and out at/after 12:00). */
   function servedState(ds, side, entries, S) {
     const e = entries[ds];
-    if (!e || !e.status) return 'unknown';
+    if (!e || !e.status) {
+      // continuation of the previous day's overnight duty: the officer was on duty from the start of this day
+      const pe = entries[addDays(ds, -1)];
+      if (pe && pe.status === 'worked' && pe.overnight) {
+        const po = toMin(pe.out); if (po == null) return 'unknown';
+        return po >= (side === 'before' ? toMin(S.duty.weekday.e) : toMin(S.adjMorningTo || '12:00')) ? 'yes' : 'no';
+      }
+      return 'unknown';
+    }
     if (e.status !== 'worked') return 'no';
     const tin = toMin(e.in); let tout = toMin(e.out);
     if (tin == null || tout == null) return 'unknown';
@@ -423,7 +432,7 @@
   }
 
   const api = {
-    BUILD: '24', adjacency, builtinYears, DEFAULTS, mergeSettings, toMin, fmtTime, fmtDur, pad, parseDate, dateStr, addDays, dayTypeOf,
+    BUILD: '35', adjacency, builtinYears, DEFAULTS, mergeSettings, toMin, fmtTime, fmtDur, pad, parseDate, dateStr, addDays, dayTypeOf,
     cutoffFor, capFor, dayCapFor, calcDay, summarize, holidayMap, rates, round2, applyMin,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
