@@ -1,10 +1,10 @@
 {
   "build": 40,
-  "version": "2.3",
+  "version": "2.0",
   "notes": "",
   "apk": "",
   "notice": {
-    "id": "share-2",
+    "id": "share-3",
     "for": ["all"],
     "title": "ඇප් එක අලුත් කර ඇත",
     "text": "1. නිවාඩු Tab එකක් එකතු කලා.\n2. වවුචර් download නොකර share කරන්න පුළුවන්.",
