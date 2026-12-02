@@ -206,13 +206,14 @@
 
     const eveTotal = (lateDeduct, nightDeduct) => Math.max(0, eve - lateDeduct) + Math.max(0, night - (nightDeduct || 0)) + extra;
 
+    const fullLeave = (r0) => { Object.assign(r0, { leave: 'full', leaveSide: 'both', ot: 0, morning: 0, evening: 0, night: 0, post: 0, allowNext: false, uncovered: false, code: 'W_FULL_LEAVE' }); return r0; };
     if (type === 'weekday') {
       // leave rules: a short leave (1.5 h, one block) / half-day (3.5 h) / uncovered late; lost time is cut from the day's total OT
       let lv = null, lvSide = '';
       const tlate = late > S.graceMin;
       const shortLast = st + (S.shortLeaveMin || 90), halfLast = toMin(S.halfLateIn || '12:30');
       if (tlate) {
-        if (tin > halfLast) { res.code = 'W_LATE_OVER'; return res; }
+        if (tin > halfLast) return fullLeave(res);
         lv = tin <= shortLast ? 'short' : 'half'; lvSide = 'am';
       }
       // early departure (compare with the duty end of the day the shift finishes on)
@@ -222,8 +223,9 @@
       const early = exitT != null && exitT < endT;
       if (early && (late > 0)) {
         // two separate lost parts in one day (late + early) = a half-day; also covers ~4 h mid-day service
-        res.leave = 'half'; res.leaveSide = 'both'; res.uncovered = false;
-        res.code = (!overnight && tout - tin < 240) ? 'W_BOTH_UNDER4' : 'W_BOTH_HALF';
+        res.uncovered = false;
+        if (!overnight && tout - tin < 240) return fullLeave(res);
+        res.leave = 'half'; res.leaveSide = 'both'; res.code = 'W_BOTH_HALF';
         return res;
       }
       if (early) {
@@ -231,7 +233,7 @@
         const halfFirst = toMin(S.halfEarlyOut || '12:00');
         if (exitT >= shortFirst) { lv = 'short'; lvSide = 'pm'; }
         else if (exitT >= halfFirst || overnight) { lv = 'half'; lvSide = 'pm'; }
-        else { res.leave = 'half'; res.leaveSide = 'pm'; res.code = 'W_EARLY_OVER'; return res; }
+        else return fullLeave(res);
       }
       // late within the grace period (08:31-09:00) that is not covered in the evening
       if (!lv && late > 0 && !overnight && tout < en + lateChunk) {
@@ -410,7 +412,7 @@
           allowRows.push({ date: nd, type: dayTypeOf(nd, holidays), holiday: holidays[nd] || '', entry: null, cont: ds });
         }
       }
-      if (res.kind === 'leave') leaveDays++;
+      if (res.kind === 'leave' || res.leave === 'full') leaveDays++;
       if (res.kind === 'off') offDays++;
       if (res.kind === 'worked' && res.valid) workedDays++;
     }
@@ -432,7 +434,7 @@
   }
 
   const api = {
-    BUILD: '45', adjacency, builtinYears, DEFAULTS, mergeSettings, toMin, fmtTime, fmtDur, pad, parseDate, dateStr, addDays, dayTypeOf,
+    BUILD: '46', adjacency, builtinYears, DEFAULTS, mergeSettings, toMin, fmtTime, fmtDur, pad, parseDate, dateStr, addDays, dayTypeOf,
     cutoffFor, capFor, dayCapFor, calcDay, summarize, holidayMap, rates, round2, applyMin,
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
