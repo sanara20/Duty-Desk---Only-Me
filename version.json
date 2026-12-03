@@ -4,15 +4,16 @@
   "notes": "නිවාඩු සීමා පරීක්ෂාව, පසුගිය වසරේ ඉතිරි විවේක සහ තවත් වෙනස්කම්.",
   "apk": "",
   "notice": {
-    "id": "C",
+    "id": "D-47",
     "for": ["all"],
-    "title": "අලුත් අනුවාදයක් සූදානම්",
+    "title": "New Version Available",
     "items": [
-      { "text": "අළුත් කිරීමට පෙර මෙම ඇප් එකේ BACKUP එකක් ගන්න. -SETTINGS → ඇප් → BACKUP- "},
-      { "text": "පහත Link එකෙන් අළුත් ඇප් එක Install කර ගන්න." },
-      { "text": "තබා ගත් Backup එක අළුත් ඇප් එකට Restore කර ගන්න." },
-      { "text": "පරණ ඇප් එක Uninstall කරන්න." } ],
-      "url": "https://sanara20.github.io/Duty-Desk/",
+      { "text": "1. අළුත් කිරීමට පෙර මෙම ඇප් එකේ BACKUP එකක් ගන්න. (SETTINGS → ඇප් → BACKUP)", "go": "backup" },
+      { "text": "2. පහත Link එකෙන් අළුත් ඇප් එක Install කර ගන්න." },
+      { "text": "3. තබා ගත් Backup එක අළුත් ඇප් එකට Restore කර ගන්න. (SETTINGS → ඇප් → RESTORE)" },
+      { "text": "4. දත්ත නිවැරදිදැයි බලා, පසුව පරණ ඇප් එක Uninstall කරන්න." }
+    ],
+    "url": "https://sanara20.github.io/Duty-Desk/",
     "label": "⬇ APP එක Install කරගන්න"
-     }
+  }
 }
