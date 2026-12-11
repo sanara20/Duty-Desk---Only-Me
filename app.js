@@ -5,7 +5,7 @@
   const apkTxt = (t) => (IS_APK ? t.replace('Google Chrome එකේ දත්ත මැකුවොත්', 'ඇප් එකේ දත්ත (ෆෝන් Settings → Apps → Duty Desk → Storage → Clear data) මැකුවොත්').replace('ෆෝන් එකේ Google Chrome තුළ පමණි', 'ෆෝන් එකේ මේ ඇප් එක තුළ පමණි').replace(/, Google Chrome එකේ දත්ත මැකුවොත් ඇප් එකේ දත්ත නැති වේ/, ', ඇප් එකේ දත්ත මැකුවොත් ඒවා නැති වේ') : t);
   let lnPlugin = null;
   function apkPlugin(n) { try { return window.Capacitor.registerPlugin(n); } catch (e) { return null; } }
-  if (window.__BUILD !== '49' || !window.OT || window.OT.BUILD !== '49') { /* mixed cached files: clear caches once and reload */
+  if (window.__BUILD !== '50' || !window.OT || window.OT.BUILD !== '50') { /* mixed cached files: clear caches once and reload */
     try { if (!sessionStorage.getItem('ot.heal')) { sessionStorage.setItem('ot.heal', '1');
       Promise.all([(navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then((rs) => Promise.all(rs.map((r) => r.unregister()))) : 0), (window.caches ? caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))) : 0)]).then(() => location.reload(), () => location.reload()); return; } } catch (e) {}
     const sp = document.getElementById('splash'); if (sp) sp.remove();
@@ -48,7 +48,7 @@
 
   /* ---------- helpers ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
-  const APP_VER = 'v49';
+  const APP_VER = 'v50';
   const fmtL = (n) => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
   let NOTE_SI = 'මෙය අතිකාල / නිවාඩු දින දීමනා ගණනය කිරීම, වවුචර් මුද්‍රණය කර ගැනීම හා නිවාඩු සටහන් තබා ගැනීම පහසු කර ගැනීම සඳහා, මගේ පුද්ගලික භාවිතයට නිර්මාණය කළ ඇප් එකකි. කිහිප දෙනෙකුගේ ඉල්ලීම නිසා තවත් අයෙකුට භාවිතා කිරීමට පහසු වන අයුරින් සකසා ඇත. කැමති කෙනෙකුට එය භාවිතා කළ හැක. ගණනය කිරීම් සහ වවුචර් ආයතනයේ නීති රීතිවලට අනුකූලදැයි භාවිතයට පෙර ඔබම පරීක්ෂා කර ගන්න. මෙම ඇප් එක භාවිතයෙන් මතු විය හැකි කිසිදු නීතිමය හෝ මූල්‍යමය ගැටලුවකට මම වගකියන්නේ නැත; එය භාවිත කරන්නාගේම වගකීමකි.';
   const NOTE_EN = 'This app was created for my own personal use, to make overtime and holiday-duty allowance calculations and voucher preparation easier. Anyone is welcome to use it. It is not an official government application. Please check, before using it, that the calculations and vouchers comply with your own institution\'s rules. The developer accepts no responsibility for any legal or financial issues that may arise from using this app; its use is at the user\'s own responsibility.';
@@ -197,6 +197,7 @@
     { const un = unrecorded('0000-00-00', OT.addDays(t, -3)).filter((d) => !DB.claims[d.slice(0, 7)]);
       if (un.length) out += '<div class="banner" style="background:var(--warnbg,#fff4d6);color:var(--warn,#7a5200);flex-direction:column;align-items:stretch;gap:6px"><span><b>සටහන් නැති දින ' + un.length + ' ක් ඇත:</b> ' + un.slice(0, 8).map((d) => d.slice(5).replace('-', '/')).join(', ') + (un.length > 8 ? ' …' : '') + '<br>සේවය කළා නම් පැමිණීම / පිටවීම සටහන් කරන්න, නිවාඩු / OFF නම් ඒ බව සටහන් කරන්න.</span><button class="btn sm gold" data-a="gotounrec" data-d="' + un[0] + '">සටහන් කරන්න ➜</button></div>'; }
     { const nm = String(DB.settings.name || '').trim(), dg = String(DB.settings.designation || '').trim(); if (nm || dg) out += '<div class="card" style="padding:10px 14px"><div style="font-weight:700">' + esc(nm) + '</div>' + (dg ? '<div class="mute">' + esc(dg) + '</div>' : '') + '</div>'; }
+    { const y = OT.addDays(t, -1); if (nightOpen(y)) out += '<div class="card" style="border-left:4px solid var(--gold,#e8b53a)"><div class="mute">ඊයේ රාත්‍රී සේවය (' + hm(DB.entries[y].in) + ' → N)</div><div style="font-weight:700;margin:4px 0 8px">පිටවීම තවම සටහන් කර නෑ</div><div class="row" style="gap:8px"><button class="btn gold" style="flex:1" data-a="nightout">පිටවීම = දැන්</button><button class="btn alt" style="flex:1" data-a="edit" data-d="' + y + '">වෙනත් වේලාවක්</button></div></div>'; }
     // today card
     const tt = OT.dayTypeOf(t, hol);
     const tr = sm.rows.find((r) => r.date === t);
@@ -288,7 +289,7 @@
       else if (r.kind === 'cont') { mid = '<span class="chip ok"><b>N</b></span>'; const pr = r.from && sm.rows.find((q) => q.date === r.from);
         if (pr && pr.entry && pr.entry.out && pr.res.splitNext == null) { mid += ' → <b>' + hm(pr.entry.out) + '</b>'; right = '<svg style="position:absolute;right:62px;top:-1px;bottom:50%;width:9px;height:calc(50% + 1px)" viewBox="0 50 10 50" preserveAspectRatio="none"><path d="M9.5 50 Q5 50 5 58 L5 92 Q5 99.5 0.5 99.5" fill="none" stroke="var(--mute)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><b style="position:absolute;right:6px;top:0;transform:translateY(-50%);background:var(--card,#fff);padding:0 4px;color:var(--ok);font-size:17px">' + dur(pr.res.ot) + '</b>'; }
         else { if (r.from) mid += ' <span class="mute">' + dayNum(r.from) + ' සිට</span>'; if (r.ot > 0) right = '<b style="color:var(--ok)">' + dur(r.ot) + '</b>'; } }
-      else if (r.kind === 'incomplete') mid = '<span style="color:var(--bad)">අසම්පූර්ණයි</span>';
+      else if (r.kind === 'incomplete') mid = (row.entry && nightOpen(row.date)) ? hm(row.entry.in) + ' → <span class="chip ok"><b>N</b></span> <span class="mute" style="font-size:13px">පිටවීම බලාපොරොත්තුවෙන්</span>' : '<span style="color:var(--bad)">අසම්පූර්ණයි</span>';
       list += '<div class="item' + cls + '" style="position:relative" data-a="edit" data-g="1" data-d="' + row.date + '"><div class="d"><b>' + dayNum(row.date) + '</b><span>' + DAYS_S[wd(row.date)] + '</span></div>' +
         '<div class="m">' + mid + (row.holiday ? '<div class="mute">' + esc(row.holiday) + '</div>' : '') + '</div><div class="r">' + right + '</div></div>';
     }
@@ -340,9 +341,10 @@
   }
 
   /* ---------- incomplete days (this year): worked but arrival or departure missing ---------- */
+  function nightOpen(d) { const e = DB.entries[d]; return !!(e && e.status === 'worked' && e.overnight && e.in && !e.out && OT.addDays(d, 1) >= todayStr()); }
   function incDays(year) {
     const t = todayStr(); const y = String(year || t.slice(0, 4));
-    return Object.keys(DB.entries).filter((d) => d.slice(0, 4) === y && d < t && DB.entries[d] && DB.entries[d].status === 'worked' && (!DB.entries[d].in || !DB.entries[d].out)).sort();
+    return Object.keys(DB.entries).filter((d) => d.slice(0, 4) === y && d < t && DB.entries[d] && DB.entries[d].status === 'worked' && (!DB.entries[d].in || !DB.entries[d].out) && !nightOpen(d)).sort();
   }
   function incPopup() {
     const list = incDays(); let p = document.getElementById('unrec'); if (p) p.remove();
@@ -912,6 +914,7 @@
       lg('එක් වේලාවක් පමණක් ඇතුළත් කර SAVE කරන්නත්, අනෙක් වේලාව පසුව ඇතුලත් කරන්නත් පුළුවන් (අසම්පූර්ණ දින ලකුණු වේ).', 'You may save only one time and add the other later (such days are marked incomplete).'),
       lg('පෙර දිනයක් සඳහා "වෙනත් දිනයක් තෝරන්න" හෝ "මාසය" පිටුවෙන් දිනය CLICK කර වේලාවන් ඇතුළත් කරන්න. සේවයට නොපැමිණි දිනයක සාමාන්‍ය දවසක නම් "නිවාඩු" හෝ විවේක දිනයක නම් "OFF DAY" ලෙස සලකුණු කරන්න.', 'For an earlier date tap "Pick another date" or open the Month tab and tap the day. Mark leave days as "Leave".'),
       lg('රාත්‍රී සේවය නම් "රාත්‍රී සේවය" ඔන් කර, පිටවීම ඊළඟ දවසේ වේලාව ඇතුළත් කරන්න.', 'For overnight duty switch on "Overnight duty" and enter the departure time of the next day.'),
+      lg('රාත්‍රී සේවයේ පිටවීම පසුව ඇතුළත් කළ හැක: ඊයේ පැමිණීම දාලා "රාත්‍රී සේවය" ටික් කර පිටවීම හිස්ව SAVE කරන්න. පසුවදා මුල් පිටුවේ එන "පිටවීම = දැන්" (හෝ "වෙනත් වේලාවක්") මගින් පිටවීම ඇතුළත් කරන්න.', 'For night duty you may save the arrival now with "Overnight duty" ticked and add the departure the next day from the Home page ("Departure = now" or "Other time").'),
       lg('රාත්‍රී සේවයක් "මාසය" පිටුවේ දිනපතා සටහන්වල සහ පොදු 35 අ වවුචරයේ දින දෙකට එක් සඟල වරහනකින් බැඳ, මුළු අතිකාල පැය ගණන සමඟ පෙන්වයි. මාසය පිටුවේ ඒ දින දෙකේම N ලකුණ පෙනේ (N = රාත්‍රී සේවය).', 'An overnight duty is shown across both days with one brace and the total OT hours, marked N (N = night duty).'),
       lg('සුරැකි දවසක් "මාසය" පිටුවෙන් හෝ දින දර්ශනයෙන් නැවත ඔබන විට "මේ දවසේ සටහන් දැනටමත් Save වී ඇත. වෙනස් කරන්න අවශ්‍යද?" කියා අසයි. වෙනස් කරන්න නම් Yes තෝරන්න.', 'සුරැකි දවසක් "මාසය" පිටුවෙන් හෝ දින දර්ශනයෙන් නැවත ඔබන විට "මේ දවසේ සටහන් දැනටමත් Save වී ඇත. වෙනස් කරන්න අවශ්‍යද?" කියා අසයි. වෙනස් කරන්න නම් Yes තෝරන්න.'),
       lg('පැමිණීම / පිටවීම වේලාව තෝරන කවුළුවේ ඉහළින් දිනය (උදා: Nov 28) පෙන්වයි. පළමුව පැය තෝරන්න, ඉන්පසු විනාඩි කවුළුවට යයි; නැවත යාමට "‹ පැය" හෝ "විනාඩි ›" තෝරන්න.', 'පැමිණීම / පිටවීම වේලාව තෝරන කවුළුවේ ඉහළින් දිනය (උදා: Nov 28) පෙන්වයි. පළමුව පැය තෝරන්න, ඉන්පසු විනාඩි කවුළුවට යයි; නැවත යාමට "‹ පැය" හෝ "විනාඩි ›" තෝරන්න.'),
@@ -1735,6 +1738,14 @@
       const S = DB.settings; S.monthCaps = S.monthCaps || {}; S.monthDayCaps = S.monthDayCaps || {};
       (el.dataset.t === 'h' ? S.monthCaps : S.monthDayCaps)[m] = 'none';
       view.capDirty = false; save(); render(); toast((el.dataset.t === 'h' ? 'OT පැය' : 'විවේක දින') + ' සීමාව ඉවත් කළා');
+    },
+    nightout() {
+      const t = todayStr(), y = OT.addDays(t, -1), n = new Date(), v = pad(n.getHours()) + ':' + pad(n.getMinutes()), e = DB.entries[y];
+      if (!nightOpen(y)) return;
+      const prev = e.out; e.out = v;
+      const r = OT.calcDay(e, OT.dayTypeOf(y, H()), DB.settings, { cutoff: OT.cutoffFor(y, DB.settings), nextType: OT.dayTypeOf(t, H()) });
+      if (!r.valid) { e.out = prev; return toast('වේලාවන් නිවැරදි කරන්න – "වෙනත් වේලාවක්" භාවිතා කරන්න', true); }
+      save(); render(); toast('SAVED');
     },
     quick(el) {
       if (needProfile()) return;
