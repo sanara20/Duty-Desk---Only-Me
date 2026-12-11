@@ -5,7 +5,7 @@
   const apkTxt = (t) => (IS_APK ? t.replace('Google Chrome එකේ දත්ත මැකුවොත්', 'ඇප් එකේ දත්ත (ෆෝන් Settings → Apps → Duty Desk → Storage → Clear data) මැකුවොත්').replace('ෆෝන් එකේ Google Chrome තුළ පමණි', 'ෆෝන් එකේ මේ ඇප් එක තුළ පමණි').replace(/, Google Chrome එකේ දත්ත මැකුවොත් ඇප් එකේ දත්ත නැති වේ/, ', ඇප් එකේ දත්ත මැකුවොත් ඒවා නැති වේ') : t);
   let lnPlugin = null;
   function apkPlugin(n) { try { return window.Capacitor.registerPlugin(n); } catch (e) { return null; } }
-  if (window.__BUILD !== '50' || !window.OT || window.OT.BUILD !== '50') { /* mixed cached files: clear caches once and reload */
+  if (window.__BUILD !== '51' || !window.OT || window.OT.BUILD !== '51') { /* mixed cached files: clear caches once and reload */
     try { if (!sessionStorage.getItem('ot.heal')) { sessionStorage.setItem('ot.heal', '1');
       Promise.all([(navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then((rs) => Promise.all(rs.map((r) => r.unregister()))) : 0), (window.caches ? caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))) : 0)]).then(() => location.reload(), () => location.reload()); return; } } catch (e) {}
     const sp = document.getElementById('splash'); if (sp) sp.remove();
@@ -48,7 +48,7 @@
 
   /* ---------- helpers ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
-  const APP_VER = 'v50';
+  const APP_VER = 'v51';
   const fmtL = (n) => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
   let NOTE_SI = 'මෙය අතිකාල / නිවාඩු දින දීමනා ගණනය කිරීම, වවුචර් මුද්‍රණය කර ගැනීම හා නිවාඩු සටහන් තබා ගැනීම පහසු කර ගැනීම සඳහා, මගේ පුද්ගලික භාවිතයට නිර්මාණය කළ ඇප් එකකි. කිහිප දෙනෙකුගේ ඉල්ලීම නිසා තවත් අයෙකුට භාවිතා කිරීමට පහසු වන අයුරින් සකසා ඇත. කැමති කෙනෙකුට එය භාවිතා කළ හැක. ගණනය කිරීම් සහ වවුචර් ආයතනයේ නීති රීතිවලට අනුකූලදැයි භාවිතයට පෙර ඔබම පරීක්ෂා කර ගන්න. මෙම ඇප් එක භාවිතයෙන් මතු විය හැකි කිසිදු නීතිමය හෝ මූල්‍යමය ගැටලුවකට මම වගකියන්නේ නැත; එය භාවිත කරන්නාගේම වගකීමකි.';
   const NOTE_EN = 'This app was created for my own personal use, to make overtime and holiday-duty allowance calculations and voucher preparation easier. Anyone is welcome to use it. It is not an official government application. Please check, before using it, that the calculations and vouchers comply with your own institution\'s rules. The developer accepts no responsibility for any legal or financial issues that may arise from using this app; its use is at the user\'s own responsibility.';
@@ -914,7 +914,7 @@
       lg('එක් වේලාවක් පමණක් ඇතුළත් කර SAVE කරන්නත්, අනෙක් වේලාව පසුව ඇතුලත් කරන්නත් පුළුවන් (අසම්පූර්ණ දින ලකුණු වේ).', 'You may save only one time and add the other later (such days are marked incomplete).'),
       lg('පෙර දිනයක් සඳහා "වෙනත් දිනයක් තෝරන්න" හෝ "මාසය" පිටුවෙන් දිනය CLICK කර වේලාවන් ඇතුළත් කරන්න. සේවයට නොපැමිණි දිනයක සාමාන්‍ය දවසක නම් "නිවාඩු" හෝ විවේක දිනයක නම් "OFF DAY" ලෙස සලකුණු කරන්න.', 'For an earlier date tap "Pick another date" or open the Month tab and tap the day. Mark leave days as "Leave".'),
       lg('රාත්‍රී සේවය නම් "රාත්‍රී සේවය" ඔන් කර, පිටවීම ඊළඟ දවසේ වේලාව ඇතුළත් කරන්න.', 'For overnight duty switch on "Overnight duty" and enter the departure time of the next day.'),
-      lg('රාත්‍රී සේවයේ පිටවීම පසුව ඇතුළත් කළ හැක: ඊයේ පැමිණීම දාලා "රාත්‍රී සේවය" ටික් කර පිටවීම හිස්ව SAVE කරන්න. පසුවදා මුල් පිටුවේ එන "පිටවීම = දැන්" (හෝ "වෙනත් වේලාවක්") මගින් පිටවීම ඇතුළත් කරන්න.', 'For night duty you may save the arrival now with "Overnight duty" ticked and add the departure the next day from the Home page ("Departure = now" or "Other time").'),
+      lg('රාත්‍රී සේවයේ පිටවීම පසුව ඇතුළත් කළ හැක: ඊයේ පැමිණීම දාලා "රාත්‍රී සේවය" ටික් කර පිටවීම හිස්ව SAVE කරන්න. පසුවදා මුල් පිටුවේ එන "පිටවීම = දැන්" (හෝ "වෙනත් වේලාවක්") මගින් පිටවීම ඇතුළත් කරන්න. ඊළඟ දවසේ සටහනේ පිටවීම පමණක් ඇතුළත් කළත් එය ඒ රාත්‍රී සේවයට සම්බන්ධ වේ.', 'For night duty you may save the arrival now with "Overnight duty" ticked and add the departure the next day from the Home page ("Departure = now" or "Other time").'),
       lg('රාත්‍රී සේවයක් "මාසය" පිටුවේ දිනපතා සටහන්වල සහ පොදු 35 අ වවුචරයේ දින දෙකට එක් සඟල වරහනකින් බැඳ, මුළු අතිකාල පැය ගණන සමඟ පෙන්වයි. මාසය පිටුවේ ඒ දින දෙකේම N ලකුණ පෙනේ (N = රාත්‍රී සේවය).', 'An overnight duty is shown across both days with one brace and the total OT hours, marked N (N = night duty).'),
       lg('සුරැකි දවසක් "මාසය" පිටුවෙන් හෝ දින දර්ශනයෙන් නැවත ඔබන විට "මේ දවසේ සටහන් දැනටමත් Save වී ඇත. වෙනස් කරන්න අවශ්‍යද?" කියා අසයි. වෙනස් කරන්න නම් Yes තෝරන්න.', 'සුරැකි දවසක් "මාසය" පිටුවෙන් හෝ දින දර්ශනයෙන් නැවත ඔබන විට "මේ දවසේ සටහන් දැනටමත් Save වී ඇත. වෙනස් කරන්න අවශ්‍යද?" කියා අසයි. වෙනස් කරන්න නම් Yes තෝරන්න.'),
       lg('පැමිණීම / පිටවීම වේලාව තෝරන කවුළුවේ ඉහළින් දිනය (උදා: Nov 28) පෙන්වයි. පළමුව පැය තෝරන්න, ඉන්පසු විනාඩි කවුළුවට යයි; නැවත යාමට "‹ පැය" හෝ "විනාඩි ›" තෝරන්න.', 'පැමිණීම / පිටවීම වේලාව තෝරන කවුළුවේ ඉහළින් දිනය (උදා: Nov 28) පෙන්වයි. පළමුව පැය තෝරන්න, ඉන්පසු විනාඩි කවුළුවට යයි; නැවත යාමට "‹ පැය" හෝ "විනාඩි ›" තෝරන්න.'),
@@ -1771,6 +1771,16 @@
         if (draft.in && draft.out) {
           const r = OT.calcDay(draft, OT.dayTypeOf(draftDate, H()), DB.settings, { cutoff: OT.cutoffFor(draftDate, DB.settings), nextType: 'weekday' });
           if (!r.valid) return toast('වේලාවන් නිවැරදි කරන්න', true);
+        }
+      }
+      { // exit-only on the next day of an open night shift -> belongs to that night shift
+        const dd0 = draftDate, py = OT.addDays(dd0, -1), pe = DB.entries[py], ce = DB.entries[dd0];
+        if (draft.status === 'worked' && !draft.in && draft.out && (!ce || !ce.in) && pe && pe.status === 'worked' && pe.overnight && pe.in && !pe.out) {
+          const keep = pe.out; pe.out = draft.out;
+          const rr = OT.calcDay(pe, OT.dayTypeOf(py, H()), DB.settings, { cutoff: OT.cutoffFor(py, DB.settings), nextType: OT.dayTypeOf(dd0, H()) });
+          if (!rr.valid) { pe.out = keep; return toast('වේලාවන් නිවැරදි කරන්න', true); }
+          if (ce) delete DB.entries[dd0];
+          save(); closeSheet(); render(); toast('ඊයේ රාත්‍රී සේවයේ පිටවීම ලෙස සුරැකිණි'); checkCapAlert(py.slice(0, 7)); return;
         }
       }
       const dd = draftDate, prevE = DB.entries[dd];
