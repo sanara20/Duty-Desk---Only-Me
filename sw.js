@@ -1,6 +1,6 @@
-const CACHE = 'ot-calc-v55';
-const FILES = ['./', './index.html', './app.js?v=55', './engine.js?v=55', './holidays.js?v=55', './manifest.webmanifest',
-  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './forms/gen35-front.png', './forms/gen35-back.png', './forms/gen35a-1.png', './forms/gen35a-2.png', './fonts/FreeSerif-si.woff', './fonts/FreeSerifBold-si.woff', './i18n.js?v=55'];
+const CACHE = 'ot-calc-v57';
+const FILES = ['./', './index.html', './app.js?v=57', './engine.js?v=57', './holidays.js?v=57', './manifest.webmanifest',
+  './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './forms/gen35-front.png', './forms/gen35-back.png', './forms/gen35a-1.png', './forms/gen35a-2.png', './fonts/FreeSerif-si.woff', './fonts/FreeSerifBold-si.woff', './i18n.js?v=57'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => Promise.all(FILES.map((u) => fetch(new Request(u, { cache: 'reload' })).then((r) => { if (!r.ok) throw new Error(u); return c.put(u, r); })))).then(() => self.skipWaiting()));

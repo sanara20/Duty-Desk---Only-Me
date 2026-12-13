@@ -5,7 +5,7 @@
   const apkTxt = (t) => (IS_APK ? t.replace('Google Chrome එකේ දත්ත මැකුවොත්', 'ඇප් එකේ දත්ත (ෆෝන් Settings → Apps → Duty Desk → Storage → Clear data) මැකුවොත්').replace('ෆෝන් එකේ Google Chrome තුළ පමණි', 'ෆෝන් එකේ මේ ඇප් එක තුළ පමණි').replace(/, Google Chrome එකේ දත්ත මැකුවොත් ඇප් එකේ දත්ත නැති වේ/, ', ඇප් එකේ දත්ත මැකුවොත් ඒවා නැති වේ') : t);
   let lnPlugin = null;
   function apkPlugin(n) { try { return window.Capacitor.registerPlugin(n); } catch (e) { return null; } }
-  if (window.__BUILD !== '55' || !window.OT || window.OT.BUILD !== '55') { /* mixed cached files: clear caches once and reload */
+  if (window.__BUILD !== '57' || !window.OT || window.OT.BUILD !== '57') { /* mixed cached files: clear caches once and reload */
     try { if (!sessionStorage.getItem('ot.heal')) { sessionStorage.setItem('ot.heal', '1');
       Promise.all([(navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then((rs) => Promise.all(rs.map((r) => r.unregister()))) : 0), (window.caches ? caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))) : 0)]).then(() => location.reload(), () => location.reload()); return; } } catch (e) {}
     const sp = document.getElementById('splash'); if (sp) sp.remove();
@@ -48,7 +48,7 @@
 
   /* ---------- helpers ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
-  const APP_VER = 'v55';
+  const APP_VER = 'v57';
   const fmtL = (n) => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
   let NOTE_SI = 'මෙය අතිකාල / නිවාඩු දින දීමනා ගණනය කිරීම, වවුචර් මුද්‍රණය කර ගැනීම හා නිවාඩු සටහන් තබා ගැනීම පහසු කර ගැනීම සඳහා, මගේ පුද්ගලික භාවිතයට නිර්මාණය කළ ඇප් එකකි. කිහිප දෙනෙකුගේ ඉල්ලීම නිසා තවත් අයෙකුට භාවිතා කිරීමට පහසු වන අයුරින් සකසා ඇත. කැමති කෙනෙකුට එය භාවිතා කළ හැක. ගණනය කිරීම් සහ වවුචර් ආයතනයේ නීති රීතිවලට අනුකූලදැයි භාවිතයට පෙර ඔබම පරීක්ෂා කර ගන්න. මෙම ඇප් එක භාවිතයෙන් මතු විය හැකි කිසිදු නීතිමය හෝ මූල්‍යමය ගැටලුවකට මම වගකියන්නේ නැත; එය භාවිත කරන්නාගේම වගකීමකි.';
   const NOTE_EN = 'This app was created for my own personal use, to make overtime and holiday-duty allowance calculations and voucher preparation easier. Anyone is welcome to use it. It is not an official government application. Please check, before using it, that the calculations and vouchers comply with your own institution\'s rules. The developer accepts no responsibility for any legal or financial issues that may arise from using this app; its use is at the user\'s own responsibility.';
@@ -295,7 +295,7 @@
       else if (r.kind === 'cont') { mid = '<span class="chip ok"><b>N</b></span>'; const pr = r.from && sm.rows.find((q) => q.date === r.from);
         if (pr && pr.entry && pr.entry.out && pr.res.splitNext == null) { mid += ' → <b>' + hm(pr.entry.out) + '</b>'; right = '<svg style="position:absolute;right:62px;top:-1px;bottom:50%;width:9px;height:calc(50% + 1px)" viewBox="0 50 10 50" preserveAspectRatio="none"><path d="M9.5 50 Q5 50 5 58 L5 92 Q5 99.5 0.5 99.5" fill="none" stroke="var(--mute)" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg><b style="position:absolute;right:6px;top:0;transform:translateY(-50%);background:var(--card,#fff);padding:0 4px;color:var(--ok);font-size:17px">' + dur(pr.res.ot) + '</b>'; }
         else { if (r.from) mid += ' <span class="mute">' + dayNum(r.from) + ' සිට</span>'; if (r.ot > 0) right = '<b style="color:var(--ok)">' + dur(r.ot) + '</b>'; } }
-      else if (r.kind === 'incomplete') mid = (row.entry && nightOpen(row.date)) ? hm(row.entry.in) + ' → <span class="chip ok"><b>N</b></span> <span class="mute" style="font-size:13px">පිටවීම බලාපොරොත්තුවෙන්</span>' : '<span style="color:var(--bad)">අසම්පූර්ණයි</span>';
+      else if (r.kind === 'incomplete') mid = (row.entry && nightPending(row.date)) ? hm(row.entry.in) + ' → <span class="chip ok"><b>N</b></span> ' + (nightOpen(row.date) ? '<span class="mute" style="font-size:13px">පිටවීම බලාපොරොත්තුවෙන්</span>' : '<span style="color:var(--bad);font-size:13px">පිටවීම නැත</span>') : '<span style="color:var(--bad)">අසම්පූර්ණයි</span>';
       list += '<div class="item' + cls + '" style="position:relative" data-a="edit" data-g="1" data-d="' + row.date + '"><div class="d"><b>' + dayNum(row.date) + '</b><span>' + DAYS_S[wd(row.date)] + '</span></div>' +
         '<div class="m">' + mid + (row.holiday ? '<div class="mute">' + esc(row.holiday) + '</div>' : '') + '</div><div class="r">' + right + '</div></div>';
     }
@@ -347,6 +347,7 @@
   }
 
   /* ---------- incomplete days (this year): worked but arrival or departure missing ---------- */
+  function nightPending(d) { const e = DB.entries[d]; return !!(e && e.status === 'worked' && e.overnight && e.in && !e.out); }
   function nightOpen(d) { const e = DB.entries[d]; return !!(e && e.status === 'worked' && e.overnight && e.in && !e.out && OT.addDays(d, 1) >= todayStr()); }
   function incDays(year) {
     const t = todayStr(); const y = String(year || t.slice(0, 4));
@@ -363,7 +364,7 @@
     list.forEach((d) => {
       if (d.slice(0, 7) !== cm) { cm = d.slice(0, 7); o += '<div style="font-weight:700;margin-top:10px">' + MONTHS[+cm.slice(5) - 1] + '</div>'; }
       const e = DB.entries[d];
-      o += '<div class="row sb" style="padding:6px 0;border-bottom:1px solid var(--line);gap:6px"><span><b>' + dayNum(d) + ' ' + DAYS_S[wd(d)] + '</b> <span class="mute" style="font-size:13px">· ' + (e.in ? 'පැමිණීම ' + e.in : 'පැමිණීම නැත') + ' · ' + (e.out ? 'පිටවීම ' + e.out : 'පිටවීම නැත') + '</span></span><button class="btn sm gold" data-a="unrecedit" data-d="' + d + '">සටහන් කරන්න</button></div>';
+      o += '<div class="row sb" style="padding:6px 0;border-bottom:1px solid var(--line);gap:6px"><span><b>' + dayNum(d) + ' ' + DAYS_S[wd(d)] + '</b> <span class="mute" style="font-size:13px">· ' + (e.in ? 'පැමිණීම ' + e.in : 'පැමිණීම නැත') + ' · ' + (e.out ? 'පිටවීම ' + e.out : 'පිටවීම නැත') + '</span></span><button class="btn sm gold" data-a="' + (nightPending(d) ? 'unrecnight' : 'unrecedit') + '" data-d="' + d + '">' + (nightPending(d) ? 'පිටවීම ඇතුළත් කරන්න' : 'සටහන් කරන්න') + '</button></div>';
     });
     o += '<button class="btn alt block" style="margin-top:10px" data-a="unreccancel">වසන්න</button></div>';
     p.innerHTML = o; document.body.appendChild(p);
@@ -1128,7 +1129,7 @@
     const its = Array.isArray(n.items) ? n.items.map((it, i) => '<div style="display:flex;gap:8px;align-items:flex-start;margin:8px 0">' + (it.help || it.go ? '<button class="btn alt sm" style="min-width:34px;padding:4px 8px" data-a="helpgo" data-h="' + esc(it.help || '') + '" data-g="' + esc(it.go || '') + '" data-f="' + esc(it.find || '') + '">?</button>' : '<span style="min-width:34px"></span>') + '<div>' + (i + 1) + '. ' + esc(it.text || '') + '</div></div>').join('') : '';
     return '<div class="card" style="border:2px solid var(--gold,#e8b53a)"><b>' + esc(n.title || '🔔 පණිවිඩයක්') + '</b>' + its + (n.text ? '<p style="margin:6px 0;white-space:pre-line">' + esc(n.text) + '</p>' : '') +
       (n.url ? '<a class="btn gold block" href="' + esc(n.url) + '" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">' + esc(n.label || 'විවෘත කරන්න') + '</a>' : '') +
-      '<button class="btn alt sm" style="margin-top:6px" data-a="upddismiss">OK, තේරුණා</button></div>';
+      '<button class="btn alt sm" style="margin-top:6px" data-a="upddismiss">OK</button></div>';
   }
   function nativeLN() { if (!IS_APK) return null; if (!lnPlugin) lnPlugin = apkPlugin('LocalNotifications'); return lnPlugin; }
   function scheduleNative() {
@@ -1805,6 +1806,7 @@
     spmanual() { spPopup(true); },
     restorepick() { view.tab = 'settings'; view.st = 'app'; render(); const f = document.getElementById('restore'); if (f) f.click(); },
     gotounrec(el) { const d = el.dataset.d; view.month = d.slice(0, 7); view.tab = 'month'; view.ms = 'days'; render(); setTimeout(() => { const it = document.querySelector('.item[data-d="' + d + '"]'); if (it) { it.scrollIntoView({ behavior: 'smooth', block: 'center' }); it.style.outline = '3px solid #e8b53a'; setTimeout(() => { it.style.outline = ''; }, 2500); } }, 60); },
+    unrecnight(el) { const p = document.getElementById('unrec'); if (p) p.remove(); A.nightother(el); },
     unrecedit(el) { const p = document.getElementById('unrec'); if (p) p.remove(); openEditor(el.dataset.d); },
     unrecleave(el) { DB.entries[el.dataset.d] = { status: 'leave' }; save(); render(); A.claim(); },
     unrecoff() {
