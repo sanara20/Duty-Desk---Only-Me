@@ -5,7 +5,7 @@
   const apkTxt = (t) => (IS_APK ? t.replace('Google Chrome එකේ දත්ත මැකුවොත්', 'ඇප් එකේ දත්ත (ෆෝන් Settings → Apps → Duty Desk → Storage → Clear data) මැකුවොත්').replace('ෆෝන් එකේ Google Chrome තුළ පමණි', 'ෆෝන් එකේ මේ ඇප් එක තුළ පමණි').replace(/, Google Chrome එකේ දත්ත මැකුවොත් ඇප් එකේ දත්ත නැති වේ/, ', ඇප් එකේ දත්ත මැකුවොත් ඒවා නැති වේ') : t);
   let lnPlugin = null;
   function apkPlugin(n) { try { return window.Capacitor.registerPlugin(n); } catch (e) { return null; } }
-  if (window.__BUILD !== '59' || !window.OT || window.OT.BUILD !== '59') { /* mixed cached files: clear caches once and reload */
+  if (window.__BUILD !== '60' || !window.OT || window.OT.BUILD !== '60') { /* mixed cached files: clear caches once and reload */
     try { if (!sessionStorage.getItem('ot.heal')) { sessionStorage.setItem('ot.heal', '1');
       Promise.all([(navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then((rs) => Promise.all(rs.map((r) => r.unregister()))) : 0), (window.caches ? caches.keys().then((ks) => Promise.all(ks.map((k) => caches.delete(k)))) : 0)]).then(() => location.reload(), () => location.reload()); return; } } catch (e) {}
     const sp = document.getElementById('splash'); if (sp) sp.remove();
@@ -48,7 +48,7 @@
 
   /* ---------- helpers ---------- */
   const $ = (s, r) => (r || document).querySelector(s);
-  const APP_VER = 'v59';
+  const APP_VER = 'v60';
   const fmtL = (n) => (n % 1 ? (Math.floor(n) || '') + '½' : String(n));
   let NOTE_SI = 'මෙය අතිකාල / නිවාඩු දින දීමනා ගණනය කිරීම, වවුචර් මුද්‍රණය කර ගැනීම හා නිවාඩු සටහන් තබා ගැනීම පහසු කර ගැනීම සඳහා, මගේ පුද්ගලික භාවිතයට නිර්මාණය කළ ඇප් එකකි. කිහිප දෙනෙකුගේ ඉල්ලීම නිසා තවත් අයෙකුට භාවිතා කිරීමට පහසු වන අයුරින් සකසා ඇත. කැමති කෙනෙකුට එය භාවිතා කළ හැක. ගණනය කිරීම් සහ වවුචර් ආයතනයේ නීති රීතිවලට අනුකූලදැයි භාවිතයට පෙර ඔබම පරීක්ෂා කර ගන්න. මෙම ඇප් එක භාවිතයෙන් මතු විය හැකි කිසිදු නීතිමය හෝ මූල්‍යමය ගැටලුවකට මම වගකියන්නේ නැත; එය භාවිත කරන්නාගේම වගකීමකි.';
   const NOTE_EN = 'This app was created for my own personal use, to make overtime and holiday-duty allowance calculations and voucher preparation easier. Anyone is welcome to use it. It is not an official government application. Please check, before using it, that the calculations and vouchers comply with your own institution\'s rules. The developer accepts no responsibility for any legal or financial issues that may arise from using this app; its use is at the user\'s own responsibility.';
@@ -1132,6 +1132,11 @@
         '<button class="btn alt sm" style="margin-top:6px" data-a="updlater">පසුව</button></div>';
     }
     const n = UPD.n;
+    if (n.imageOnly && n.image && updImg(n)) {
+      return '<div class="card" data-a="upddismiss" style="padding:0;position:relative;overflow:hidden;border:2px solid var(--gold,#e8b53a)">' +
+        updImg(n).replace('margin:8px 0', 'margin:0').replace('max-height:240px', 'max-height:280px').replace('border-radius:10px', 'border-radius:0').replace('onerror="this.remove()"', 'onerror="this.parentNode.remove()"') +
+        '<button data-a="upddismiss" aria-label="close" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:18px;line-height:32px;padding:0">✕</button></div>';
+    }
     const its = Array.isArray(n.items) ? n.items.map((it, i) => '<div style="display:flex;gap:8px;align-items:flex-start;margin:8px 0">' + (it.help || it.go ? '<button class="btn alt sm" style="min-width:34px;padding:4px 8px" data-a="helpgo" data-h="' + esc(it.help || '') + '" data-g="' + esc(it.go || '') + '" data-f="' + esc(it.find || '') + '">?</button>' : '<span style="min-width:34px"></span>') + '<div>' + (i + 1) + '. ' + esc(it.text || '') + '</div></div>').join('') : '';
     return '<div class="card" style="border:2px solid var(--gold,#e8b53a)"><b>' + esc(n.title || '🔔 පණිවිඩයක්') + '</b>' + updImg(n) + its + (n.text ? '<p style="margin:6px 0;white-space:pre-line">' + esc(n.text) + '</p>' : '') +
       (n.url ? '<a class="btn gold block" href="' + esc(n.url) + '" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">' + esc(n.label || 'විවෘත කරන්න') + '</a>' : '') +
